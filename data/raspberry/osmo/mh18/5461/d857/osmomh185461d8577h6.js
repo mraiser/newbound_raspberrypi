@@ -1,60 +1,19 @@
-var me = this; 
-var ME = $('#'+me.UUID)[0];
+var me = this;
+var ME = document.getElementById(me.UUID);
 
-me.data = {};
-
-if (ME.DATA.peer && ME.DATA.peer != 'local') {
-  me.peer = ME.DATA.peer;
-  me.prefix = '../peer/remote/'+me.peer+'/';
-}
-else me.prefix = '../';
-
+// The gauge and the polling live in the library's shared script
+// (raspberry/_ASSETS/raspi.js): every Raspberry tile on the page shares one
+// request per machine. ME.DATA: {peer?, title?, units? ('c' or 'f'; default
+// follows the browser's language: Fahrenheit for en-US, Celsius elsewhere)}.
 me.ready = function(){
-  json(me.prefix+'raspberry/temp', null, function(result){
-    var tempc = result.data.temp_c;
-    var tempf = result.data.temp_f;
-    var v = tempf.toFixed ? tempf.toFixed(1) : "--";
-    
-    var title = ME.DATA.title ? ME.DATA.title : "CPU Temp";
-    ME.DATA.title = title;
-    var d = {
-      value: v,
-      units: "f",
-      title: title,
-      range: [-30,130]
-    };
-    
-    var el = $('<div class="raspitemp iconmode"/>');
-    $(ME).find('.dialgoeshere').html(el);
-    el.data("data", d);
-    installControl(el[0], "app", "dial", function(api){
-      updateDial(el);
-    }, d);
-    
-  });
-};
-  
-function updateDial(el){
-  if ($('#'+me.UUID)[0] == ME){
-    var d = el.data("data");
-    var api = el[0].api;
-    json(me.prefix+'raspberry/temp', null, function(result){
-      var v = "--";
-      if (result.msg) {
-        var i = result.msg.indexOf('=');
-        var x = result.msg.indexOf("'");
-        var tempc = Number(result.msg.substring(i+1,x));
-        var tempf = (tempc * 9/5) + 32;
-        v = tempf.toFixed(1);
-      }
-      api.update(v);
-      setTimeout(function(){
-        updateDial(el);
-      }, 3000);
-    });
+  function go(){ window.Raspi.tile(ME.querySelector('.raspi-tile'), 'temperature', ME.DATA || {}); }
+  if (window.Raspi) return go();
+  var s = document.getElementById('raspi-js');
+  if (!s) {
+    s = document.createElement('script');
+    s.id = 'raspi-js';
+    s.src = '../app/asset/raspberry/raspi.js?v=1';
+    document.head.appendChild(s);
   }
-}
-
-$(document).click(function(event) {
-   window.lastElementClicked = event.target;
-});
+  s.addEventListener('load', go);
+};

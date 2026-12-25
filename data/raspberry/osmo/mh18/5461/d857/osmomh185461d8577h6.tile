@@ -1,0 +1,1 @@
+{"big":false,"desc":"Processor temperature, as a gauge that turns amber at 70 C and red at 80 C.","groups":["admin"],"title":"CPU Temp"}
