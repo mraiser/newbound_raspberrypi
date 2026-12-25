@@ -1,5 +1,5 @@
-.dialgoeshere{
-  width:140px;
-  height:140px;
-  display:inline-block;
+/* the gauge's own styles ride with raspi.js; the tile only sizes its slot */
+.raspi-tile {
+  width: 150px;
+  max-width: 100%;
 }
