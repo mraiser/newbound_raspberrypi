@@ -1,0 +1,1 @@
+{"big":false,"desc":"Space used on the root filesystem, as a gauge.","groups":["admin"],"title":"Disk Used"}
