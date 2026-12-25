@@ -1,0 +1,264 @@
+/* The Raspberry app page. Colours, sizes and type come from app.tokens;
+   the gauges' own styles ride with raspi.js. */
+.rpi {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--text);
+}
+
+.rpi-head {
+  flex: none;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-16);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+/* the All-apps link app.home renders: a 32px icon button, as in Peerchat */
+.rpi .rpi-home {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.rpi .rpi-home:hover,
+.rpi .rpi-home:focus-visible {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.rpi-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.rpi-model {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rpi-host {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* live / stale: a dot and a word */
+.rpi-state {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.rpi-state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--text-faint);
+}
+
+.rpi-state.live::before { background: var(--good); }
+.rpi-state.down::before { background: var(--danger); }
+.rpi-state.down { color: var(--danger-text); }
+
+/* the page scrolls here: app.tokens pins the body */
+.rpi-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.rpi-wrap {
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-16) var(--space-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.rpi-note {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--accent-tint);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.rpi-gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-16);
+}
+
+.rpi-gauge,
+.rpi-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.rpi-gauge {
+  padding: var(--space-12);
+  display: flex;
+  justify-content: center;
+}
+
+.rpi-dial {
+  width: 100%;
+  max-width: 180px;
+}
+
+.rpi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-16);
+  align-items: start;
+}
+
+.rpi-card {
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* label / value rows */
+.rpi-kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px var(--space-16);
+  font-size: 13px;
+}
+
+.rpi-kv:empty { display: none; }
+.rpi-kv dt { color: var(--text-dim); }
+.rpi-kv dd { min-width: 0; overflow-wrap: anywhere; text-align: right; }
+
+/* CPU history: the last five minutes of load */
+.rpi-spark {
+  width: 100%;
+  height: 60px;
+  background: var(--panel-2);
+  border-radius: var(--radius-control);
+}
+
+.rpi-spark polyline {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* one bar per core, and one per filesystem */
+.rpi-cores {
+  display: grid;
+  grid-template-columns: max-content 1fr 3.5em;
+  gap: 6px var(--space-8);
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.rpi-cores:empty { display: none; }
+.rpi-cores .rpi-pct { text-align: right; font-family: var(--mono); }
+
+.rpi-bar {
+  height: 6px;
+  border-radius: var(--radius-round);
+  background: var(--panel-3);
+  overflow: hidden;
+}
+
+.rpi-bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--good);
+  transition: width .6s ease;
+}
+
+.rpi-bar.warn > i { background: var(--accent); }
+.rpi-bar.bad > i { background: var(--danger); }
+
+.rpi-disks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.rpi-disk-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.rpi-disk-top .rpi-mount { font-family: var(--mono); overflow-wrap: anywhere; }
+.rpi-disk-top .rpi-use { flex: none; color: var(--text-dim); }
+.rpi-disk-sub { margin-top: 6px; font-size: 12px; color: var(--text-dim); overflow-wrap: anywhere; }
+.rpi-empty { font-size: 13px; color: var(--text-dim); }
+
+/* the firmware's power and throttling flags */
+.rpi-flags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: 13px;
+}
+
+.rpi-flag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.rpi-pill {
+  flex: none;
+  height: var(--pill-height);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-round);
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  background: var(--panel-3);
+  color: var(--text-dim);
+}
+
+.rpi-pill.past { background: var(--accent-tint); color: var(--accent); }
+.rpi-pill.now { background: var(--danger-tint); color: var(--danger-text); }
+
+@media (max-width: 480px) {
+  .rpi-host { display: none; }
+  .rpi-gauges { grid-template-columns: repeat(2, 1fr); }
+  .rpi-cards { grid-template-columns: 1fr; }
+}

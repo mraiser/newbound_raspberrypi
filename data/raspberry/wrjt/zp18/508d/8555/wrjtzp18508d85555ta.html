@@ -1,19 +1,47 @@
-<div class='data-control' data-control='app:ui:{}'></div>
-<div class='background'></div>
-<div class='wrap' style='display:none;'>
-  <div class='titlebar'>
-    <a href='../app/index.html'><img src='../app/asset/app/menu_icon.png' class='menuicon'></a>
-    <span class='sysname'><i>SCANNING...</i></span>
-  </div>
-  <div class='main'>
-    <span class='data-control' data-control='raspberry:memory:{}'></span>
-    <span class='data-control' data-control='raspberry:cpu:{}'></span>
-    <span class='data-control' data-control='raspberry:disk:{}'></span>
-    <span class='data-control' data-control='raspberry:temperature:{}'></span>
-    <br><br>
-    <div class='osname'></div>
-    <div class='cpu'></div>
-    <div class='memory'></div>
-    <div class='disks'></div>
-  </div>
+<div class='data-control' data-control='app:tokens:{}' hidden></div>
+
+<div class='rpi'>
+  <header class='rpi-head'>
+    <div class='data-control' data-control='app:home:{"cls":"rpi-home"}' style='display:contents'></div>
+    <div class='rpi-id'>
+      <span class='rpi-model'>Reading…</span>
+      <span class='rpi-host'></span>
+    </div>
+    <span class='rpi-state' role='status' aria-live='polite'></span>
+  </header>
+
+  <main class='rpi-main'>
+    <div class='rpi-wrap'>
+      <div class='rpi-note' hidden></div>
+
+      <section class='rpi-gauges' aria-label='Live readings'>
+        <div class='rpi-gauge'><div class='rpi-dial' data-metric='cpu'></div></div>
+        <div class='rpi-gauge'><div class='rpi-dial' data-metric='memory'></div></div>
+        <div class='rpi-gauge'><div class='rpi-dial' data-metric='disk'></div></div>
+        <div class='rpi-gauge'><div class='rpi-dial' data-metric='temperature'></div></div>
+      </section>
+
+      <section class='rpi-cards'>
+        <div class='rpi-card'>
+          <h2 class='lbl'>System</h2>
+          <dl class='rpi-kv rpi-system'></dl>
+        </div>
+        <div class='rpi-card'>
+          <h2 class='lbl'>Processor</h2>
+          <svg class='rpi-spark' viewBox='0 0 300 60' preserveAspectRatio='none' aria-hidden='true'><polyline points=''/></svg>
+          <div class='rpi-cores'></div>
+          <dl class='rpi-kv rpi-cpu'></dl>
+        </div>
+        <div class='rpi-card'>
+          <h2 class='lbl'>Health</h2>
+          <div class='rpi-flags'></div>
+          <dl class='rpi-kv rpi-health'></dl>
+        </div>
+        <div class='rpi-card'>
+          <h2 class='lbl'>Storage</h2>
+          <div class='rpi-disks'></div>
+        </div>
+      </section>
+    </div>
+  </main>
 </div>
